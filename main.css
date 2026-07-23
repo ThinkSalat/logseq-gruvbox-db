@@ -1,0 +1,805 @@
+@charset "UTF-8";
+
+/*
+ * Gruvbox for Logseq DB
+ *
+ * The core theme changes colors only. It does not alter Logseq's structural
+ * layout, make application surfaces transparent, or depend on JavaScript.
+ * The opt-in #Border feature adds spacing and a raised block surface.
+ */
+
+:root {
+  --gruvbox-dark0-hard: #1d2021;
+  --gruvbox-dark0: #282828;
+  --gruvbox-dark0-soft: #32302f;
+  --gruvbox-dark1: #3c3836;
+  --gruvbox-dark2: #504945;
+  --gruvbox-dark3: #665c54;
+  --gruvbox-dark4: #7c6f64;
+  --gruvbox-gray: #928374;
+  --gruvbox-light0-hard: #f9f5d7;
+  --gruvbox-light0: #fbf1c7;
+  --gruvbox-light0-soft: #f2e5bc;
+  --gruvbox-light1: #ebdbb2;
+  --gruvbox-light2: #d5c4a1;
+  --gruvbox-light3: #bdae93;
+  --gruvbox-light4: #a89984;
+  --gruvbox-red: #fb4934;
+  --gruvbox-green: #b8bb26;
+  --gruvbox-yellow: #fabd2f;
+  --gruvbox-blue: #83a598;
+  --gruvbox-purple: #d3869b;
+  --gruvbox-aqua: #8ec07c;
+  --gruvbox-orange: #fe8019;
+}
+
+html[data-theme="dark"][data-color],
+html[data-theme="dark"],
+.dark-theme,
+html:has(main.dark),
+body:has(main.dark),
+#app:has(> main.dark),
+main.dark,
+.dark {
+  color-scheme: dark;
+
+  --ls-primary-background-color: var(--gruvbox-dark0);
+  --ls-primary-background-color1: var(--gruvbox-dark0);
+  --ls-secondary-background-color: var(--gruvbox-dark0-hard);
+  --ls-secondary-background-color1: var(--gruvbox-dark0-hard);
+  --ls-tertiary-background-color: var(--gruvbox-dark0-soft);
+  --ls-tertiary-background-color1: var(--gruvbox-dark0-soft);
+  --ls-quaternary-background-color: var(--gruvbox-dark1);
+  --ls-quaternary-background-color1: var(--gruvbox-dark1);
+  --ls-quinary-background-color: var(--gruvbox-dark2);
+  --ls-senary-background-color: var(--gruvbox-dark3);
+  --ls-top-bar-background: var(--gruvbox-dark0-hard);
+  --ls-main-content-background: var(--gruvbox-dark0);
+  --ls-main-content-background-color: var(--gruvbox-dark0);
+  --ls-left-sidebar-background: var(--gruvbox-dark0-hard);
+  --ls-left-sidebar-bg-color: var(--gruvbox-dark0-hard);
+  --ls-left-sidebar-background-color: var(--gruvbox-dark0-hard);
+  --ls-right-sidebar-background: var(--gruvbox-dark0-soft);
+  --ls-right-sidebar-background-color: var(--gruvbox-dark0-soft);
+  --ls-right-sidebar-content-background: var(--gruvbox-dark0-soft);
+  --ls-right-sidebar-topbar-color: var(--gruvbox-light2);
+  --ls-right-ridebar-color: var(--gruvbox-dark0-hard);
+  --ls-settings-dropdown-background: var(--gruvbox-dark0-soft);
+  --ls-settings-dropdown-link-item-background: var(--gruvbox-dark1);
+  --ls-modal-panel-color: var(--gruvbox-dark0-soft);
+  --ls-search-background-color: var(--gruvbox-dark0-soft);
+  --ls-notification-background: var(--gruvbox-dark1);
+  --ls-notification-text-color: var(--gruvbox-light1);
+
+  --ls-title-text-color: var(--gruvbox-light0);
+  --ls-primary-text-color: var(--gruvbox-light1);
+  --ls-secondary-text-color: var(--gruvbox-light2);
+  --ls-left-sidebar-text-color: var(--gruvbox-light2);
+  --ls-header-button-text-color: var(--gruvbox-light4);
+  --ls-header-button-text-color-hover: var(--gruvbox-light0);
+  --ls-icon-color: var(--gruvbox-light4);
+  --ls-search-icon-color: var(--gruvbox-light4);
+  --ls-head-text-color: var(--gruvbox-light0);
+
+  --ls-link-text-color: var(--gruvbox-aqua);
+  --ls-link-text-hover-color: var(--gruvbox-green);
+  --ls-link-ref-text-color: var(--gruvbox-blue);
+  --ls-link-ref-text-hover-color: var(--gruvbox-aqua);
+  --ls-page-ref-text-color: var(--gruvbox-blue);
+  --ls-page-ref-text-color-hover: var(--gruvbox-aqua);
+  --ls-anchor-link-text-color-hover: var(--gruvbox-green);
+  --ls-block-ref-link-text-color: var(--gruvbox-light1);
+  --ls-tag-text-color: var(--gruvbox-yellow);
+  --ls-tag-text-hover-color: var(--gruvbox-orange);
+  --ls-dropdown-title-color: var(--gruvbox-yellow);
+  --ls-active-primary-color: #d79921;
+  --ls-active-secondary-color: #689d6a;
+  --ls-button-background: #d79921;
+  --ls-button-background-hsl: 42deg 70% 49%;
+  --ls-button-text-color: var(--gruvbox-dark0-hard);
+
+  --ls-border-color: var(--gruvbox-dark2);
+  --ls-secondary-border-color: var(--gruvbox-dark3);
+  --ls-tertiary-border-color: var(--gruvbox-dark1);
+  --ls-block-bullet-color: var(--gruvbox-dark3);
+  --ls-block-bullet-border-color: var(--gruvbox-dark3);
+  --ls-block-bullet-active-color: var(--gruvbox-orange);
+  --ls-guideline-color: var(--gruvbox-dark2);
+  --ls-guideline-hover-color: var(--gruvbox-aqua);
+
+  --ls-left-sidebar-active-background: var(--gruvbox-dark1);
+  --ls-left-sidebar-hover-background: var(--gruvbox-dark0-soft);
+  --ls-header-button-background: var(--gruvbox-dark0-soft);
+  --ls-header-button-hover: var(--gruvbox-dark1);
+  --ls-menu-hover-color: var(--gruvbox-dark1);
+  --ls-a-chosen-bg: var(--gruvbox-dark1);
+  --ls-page-reference-hover-background: var(--gruvbox-dark1);
+  --ls-page-reference-block-hover-background: var(--gruvbox-dark0-soft);
+  --ls-selection-background-color: var(--gruvbox-dark2);
+  --ls-block-highlight-color: var(--gruvbox-dark1);
+
+  --ls-table-tr-even-background-color: var(--gruvbox-dark0-soft);
+  --ls-page-properties-background-color: var(--gruvbox-dark0-hard);
+  --ls-block-properties-background-color: var(--gruvbox-dark0-soft);
+  --ls-page-inline-code-color: var(--gruvbox-yellow);
+  --ls-page-inline-code-bg-color: var(--gruvbox-dark0-hard);
+  --ls-page-code-color: var(--gruvbox-light1);
+  --ls-page-code-bg-color: var(--gruvbox-dark0-hard);
+  --ls-page-code-border-color: var(--gruvbox-dark2);
+  --ls-page-blockquote-color: var(--gruvbox-light2);
+  --ls-page-blockquote-bg-color: var(--gruvbox-dark0-soft);
+  --ls-page-blockquote-border-color: var(--gruvbox-orange);
+  --ls-page-mark-color: var(--gruvbox-dark0-hard);
+  --ls-page-mark-bg-color: var(--gruvbox-yellow);
+
+  --ls-scrollbar-foreground-color: var(--gruvbox-dark3);
+  --ls-scrollbar-background-color: var(--gruvbox-dark0-hard);
+  --ls-scrollbar-color: var(--gruvbox-dark0-hard);
+
+  --color-level-1: var(--gruvbox-dark0-soft);
+  --color-level-2: var(--gruvbox-dark1);
+  --color-level-3: var(--gruvbox-dark2);
+  --color-level-4: var(--gruvbox-dark3);
+  --color-level-5: var(--gruvbox-dark4);
+  --color-level-6: var(--gruvbox-gray);
+  --ct-color-level-1: var(--gruvbox-dark0-soft);
+
+  --lx-gray-01: var(--gruvbox-dark0-hard);
+  --lx-gray-02: #242424;
+  --lx-gray-03: var(--gruvbox-dark0);
+  --lx-gray-04: var(--gruvbox-dark0-soft);
+  --lx-gray-05: var(--gruvbox-dark1);
+  --lx-gray-06: var(--gruvbox-dark2);
+  --lx-gray-07: var(--gruvbox-dark3);
+  --lx-gray-08: var(--gruvbox-dark4);
+  --lx-gray-09: var(--gruvbox-gray);
+  --lx-gray-10: var(--gruvbox-light4);
+  --lx-gray-11: var(--gruvbox-light2);
+  --lx-gray-12: var(--gruvbox-light0);
+  --lx-gray-01-alpha: #ebdbb205;
+  --lx-gray-02-alpha: #ebdbb209;
+  --lx-gray-03-alpha: #ebdbb20f;
+  --lx-gray-04-alpha: #ebdbb216;
+  --lx-gray-05-alpha: #ebdbb21f;
+  --lx-gray-06-alpha: #ebdbb22b;
+  --lx-gray-07-alpha: #ebdbb23d;
+  --lx-gray-08-alpha: #ebdbb252;
+  --lx-gray-09-alpha: #ebdbb26b;
+  --lx-gray-10-alpha: #ebdbb285;
+  --lx-gray-11-alpha: #ebdbb2b8;
+  --lx-gray-12-alpha: #ebdbb2ed;
+
+  --lx-accent-01: #202721;
+  --lx-accent-02: #242d24;
+  --lx-accent-03: #293629;
+  --lx-accent-04: #304230;
+  --lx-accent-05: #395039;
+  --lx-accent-06: #456147;
+  --lx-accent-07: #527553;
+  --lx-accent-08: #619066;
+  --lx-accent-09: #689d6a;
+  --lx-accent-10: var(--gruvbox-aqua);
+  --lx-accent-11: var(--gruvbox-green);
+  --lx-accent-12: #e6e7a6;
+  --rx-logseq-01: var(--lx-accent-01);
+  --rx-logseq-02: var(--lx-accent-02);
+  --rx-logseq-03: var(--lx-accent-03);
+  --rx-logseq-04: var(--lx-accent-04);
+  --rx-logseq-05: var(--lx-accent-05);
+  --rx-logseq-06: var(--lx-accent-06);
+  --rx-logseq-07: var(--lx-accent-07);
+  --rx-logseq-08: var(--lx-accent-08);
+  --rx-logseq-09: var(--lx-accent-09);
+  --rx-logseq-10: var(--lx-accent-10);
+  --rx-logseq-11: var(--lx-accent-11);
+  --rx-logseq-12: var(--lx-accent-12);
+  --lx-accent-01-alpha: #8ec07c08;
+  --lx-accent-02-alpha: #8ec07c0d;
+  --lx-popover-bg: var(--gruvbox-dark0-soft);
+  --lx-accent-03-alpha: #8ec07c26;
+  --lx-accent-04-alpha: #8ec07c30;
+  --lx-accent-05-alpha: #8ec07c3d;
+  --lx-accent-06-alpha: #8ec07c4d;
+  --lx-accent-07-alpha: #8ec07c61;
+  --lx-accent-08-alpha: #8ec07c7a;
+  --lx-accent-09-alpha: #689d6acc;
+  --lx-accent-10-alpha: #8ec07ce0;
+  --lx-accent-11-alpha: #b8bb26eb;
+  --lx-accent-12-alpha: #e6e7a6f5;
+
+  --background: 0deg 0% 15.7%;
+  --foreground: 43deg 58% 80%;
+  --card: 20deg 3% 19%;
+  --card-foreground: 43deg 58% 80%;
+  --popover: 20deg 5% 22%;
+  --popover-foreground: 43deg 58% 80%;
+  --primary: 105deg 36% 62%;
+  --primary-foreground: 20deg 6% 13%;
+  --secondary: 20deg 7% 29%;
+  --secondary-foreground: 43deg 58% 80%;
+  --muted: 20deg 5% 22%;
+  --muted-foreground: 39deg 24% 66%;
+  --accent: 20deg 7% 29%;
+  --accent-foreground: 43deg 58% 80%;
+  --destructive: 7deg 96% 59%;
+  --destructive-foreground: 43deg 58% 80%;
+  --border: 20deg 7% 29%;
+  --input: 20deg 7% 29%;
+  --ring: 105deg 36% 62%;
+
+  --ct-h1-color: var(--gruvbox-yellow);
+  --ct-h2-color: var(--gruvbox-aqua);
+  --ct-h3-color: var(--gruvbox-blue);
+  --ct-bold-color: var(--gruvbox-orange);
+  --ct-italic-color: var(--gruvbox-purple);
+
+  --border-block-border: var(--gruvbox-orange);
+  --border-block-background: var(--gruvbox-dark0-soft);
+  --border-block-shadow: rgb(0 0 0 / 28%);
+}
+
+html[data-theme="light"][data-color],
+html[data-theme="light"],
+.light-theme,
+html:has(main.light),
+body:has(main.light),
+#app:has(> main.light),
+main.light,
+.light {
+  color-scheme: light;
+
+  --ls-primary-background-color: var(--gruvbox-light0);
+  --ls-primary-background-color1: var(--gruvbox-light0);
+  --ls-secondary-background-color: var(--gruvbox-light0-soft);
+  --ls-secondary-background-color1: var(--gruvbox-light0-soft);
+  --ls-tertiary-background-color: var(--gruvbox-light1);
+  --ls-tertiary-background-color1: var(--gruvbox-light1);
+  --ls-quaternary-background-color: var(--gruvbox-light2);
+  --ls-quaternary-background-color1: var(--gruvbox-light2);
+  --ls-quinary-background-color: var(--gruvbox-light3);
+  --ls-senary-background-color: var(--gruvbox-light4);
+  --ls-top-bar-background: var(--gruvbox-light0-soft);
+  --ls-main-content-background: var(--gruvbox-light0);
+  --ls-main-content-background-color: var(--gruvbox-light0);
+  --ls-left-sidebar-background: var(--gruvbox-light0-soft);
+  --ls-left-sidebar-bg-color: var(--gruvbox-light0-soft);
+  --ls-left-sidebar-background-color: var(--gruvbox-light0-soft);
+  --ls-right-sidebar-background: var(--gruvbox-light1);
+  --ls-right-sidebar-background-color: var(--gruvbox-light1);
+  --ls-right-sidebar-content-background: var(--gruvbox-light1);
+  --ls-right-sidebar-topbar-color: var(--gruvbox-dark2);
+  --ls-right-ridebar-color: var(--gruvbox-light0-soft);
+  --ls-settings-dropdown-background: var(--gruvbox-light0-soft);
+  --ls-settings-dropdown-link-item-background: var(--gruvbox-light1);
+  --ls-modal-panel-color: var(--gruvbox-light0-soft);
+  --ls-search-background-color: var(--gruvbox-light0-soft);
+  --ls-notification-background: var(--gruvbox-light1);
+  --ls-notification-text-color: var(--gruvbox-dark1);
+
+  --ls-title-text-color: var(--gruvbox-dark0-hard);
+  --ls-primary-text-color: var(--gruvbox-dark1);
+  --ls-secondary-text-color: var(--gruvbox-dark2);
+  --ls-left-sidebar-text-color: var(--gruvbox-dark1);
+  --ls-header-button-text-color: var(--gruvbox-dark4);
+  --ls-header-button-text-color-hover: var(--gruvbox-dark0-hard);
+  --ls-icon-color: var(--gruvbox-dark4);
+  --ls-search-icon-color: var(--gruvbox-dark4);
+  --ls-head-text-color: var(--gruvbox-dark0-hard);
+
+  --ls-link-text-color: #427b58;
+  --ls-link-text-hover-color: #79740e;
+  --ls-link-ref-text-color: #076678;
+  --ls-link-ref-text-hover-color: #427b58;
+  --ls-page-ref-text-color: #076678;
+  --ls-page-ref-text-color-hover: #427b58;
+  --ls-anchor-link-text-color-hover: #79740e;
+  --ls-block-ref-link-text-color: var(--gruvbox-dark1);
+  --ls-tag-text-color: #b57614;
+  --ls-tag-text-hover-color: #af3a03;
+  --ls-dropdown-title-color: #b57614;
+  --ls-active-primary-color: #b57614;
+  --ls-active-secondary-color: #427b58;
+  --ls-button-background: #b57614;
+  --ls-button-background-hsl: 35deg 80% 39%;
+  --ls-button-text-color: var(--gruvbox-light0);
+
+  --ls-border-color: var(--gruvbox-light3);
+  --ls-secondary-border-color: var(--gruvbox-light4);
+  --ls-tertiary-border-color: var(--gruvbox-light2);
+  --ls-block-bullet-color: var(--gruvbox-light3);
+  --ls-block-bullet-border-color: var(--gruvbox-light3);
+  --ls-block-bullet-active-color: #af3a03;
+  --ls-guideline-color: var(--gruvbox-light3);
+  --ls-guideline-hover-color: #427b58;
+
+  --ls-left-sidebar-active-background: var(--gruvbox-light2);
+  --ls-left-sidebar-hover-background: var(--gruvbox-light1);
+  --ls-header-button-background: var(--gruvbox-light1);
+  --ls-header-button-hover: var(--gruvbox-light2);
+  --ls-menu-hover-color: var(--gruvbox-light1);
+  --ls-a-chosen-bg: var(--gruvbox-light1);
+  --ls-page-reference-hover-background: var(--gruvbox-light1);
+  --ls-page-reference-block-hover-background: var(--gruvbox-light2);
+  --ls-selection-background-color: #b8bb2660;
+  --ls-block-highlight-color: var(--gruvbox-light1);
+
+  --ls-table-tr-even-background-color: var(--gruvbox-light1);
+  --ls-page-properties-background-color: var(--gruvbox-light0-soft);
+  --ls-block-properties-background-color: var(--gruvbox-light1);
+  --ls-page-inline-code-color: #b57614;
+  --ls-page-inline-code-bg-color: var(--gruvbox-light0-soft);
+  --ls-page-code-color: var(--gruvbox-dark1);
+  --ls-page-code-bg-color: var(--gruvbox-light0-soft);
+  --ls-page-code-border-color: var(--gruvbox-light3);
+  --ls-page-blockquote-color: var(--gruvbox-dark2);
+  --ls-page-blockquote-bg-color: var(--gruvbox-light0-soft);
+  --ls-page-blockquote-border-color: #d65d0e;
+  --ls-page-mark-color: var(--gruvbox-dark0-hard);
+  --ls-page-mark-bg-color: var(--gruvbox-yellow);
+
+  --ls-scrollbar-foreground-color: var(--gruvbox-light3);
+  --ls-scrollbar-background-color: var(--gruvbox-light0-soft);
+  --ls-scrollbar-color: var(--gruvbox-light0-soft);
+
+  --color-level-1: var(--gruvbox-light0-soft);
+  --color-level-2: var(--gruvbox-light1);
+  --color-level-3: var(--gruvbox-light2);
+  --color-level-4: var(--gruvbox-light3);
+  --color-level-5: var(--gruvbox-light4);
+  --color-level-6: var(--gruvbox-gray);
+  --ct-color-level-1: var(--gruvbox-light1);
+
+  --lx-gray-01: var(--gruvbox-light0);
+  --lx-gray-02: var(--gruvbox-light0-soft);
+  --lx-gray-03: var(--gruvbox-light1);
+  --lx-gray-04: #e2d1aa;
+  --lx-gray-05: var(--gruvbox-light2);
+  --lx-gray-06: #c7b68f;
+  --lx-gray-07: var(--gruvbox-light3);
+  --lx-gray-08: var(--gruvbox-light4);
+  --lx-gray-09: var(--gruvbox-gray);
+  --lx-gray-10: var(--gruvbox-dark4);
+  --lx-gray-11: var(--gruvbox-dark2);
+  --lx-gray-12: var(--gruvbox-dark0-hard);
+  --lx-gray-01-alpha: #3c383604;
+  --lx-gray-02-alpha: #3c383608;
+  --lx-gray-03-alpha: #3c38360d;
+  --lx-gray-04-alpha: #3c383612;
+  --lx-gray-05-alpha: #3c38361a;
+  --lx-gray-06-alpha: #3c383624;
+  --lx-gray-07-alpha: #3c383633;
+  --lx-gray-08-alpha: #3c383647;
+  --lx-gray-09-alpha: #3c383661;
+  --lx-gray-10-alpha: #3c38367a;
+  --lx-gray-11-alpha: #3c3836b3;
+  --lx-gray-12-alpha: #3c3836e6;
+
+  --lx-accent-01: #f1f3d8;
+  --lx-accent-02: #e9efc9;
+  --lx-accent-03: #dfe9b8;
+  --lx-accent-04: #d2e2a4;
+  --lx-accent-05: #c1d88e;
+  --lx-accent-06: #adca77;
+  --lx-accent-07: #94b65f;
+  --lx-accent-08: #779d45;
+  --lx-accent-09: #98971a;
+  --lx-accent-10: #79740e;
+  --lx-accent-11: #427b58;
+  --lx-accent-12: #294e3f;
+  --rx-logseq-01: var(--lx-accent-01);
+  --rx-logseq-02: var(--lx-accent-02);
+  --rx-logseq-03: var(--lx-accent-03);
+  --rx-logseq-04: var(--lx-accent-04);
+  --rx-logseq-05: var(--lx-accent-05);
+  --rx-logseq-06: var(--lx-accent-06);
+  --rx-logseq-07: var(--lx-accent-07);
+  --rx-logseq-08: var(--lx-accent-08);
+  --rx-logseq-09: var(--lx-accent-09);
+  --rx-logseq-10: var(--lx-accent-10);
+  --rx-logseq-11: var(--lx-accent-11);
+  --rx-logseq-12: var(--lx-accent-12);
+  --lx-accent-01-alpha: #427b5805;
+  --lx-accent-02-alpha: #427b580a;
+  --lx-popover-bg: var(--gruvbox-light0-soft);
+  --lx-accent-03-alpha: #427b5826;
+  --lx-accent-04-alpha: #427b5830;
+  --lx-accent-05-alpha: #427b583d;
+  --lx-accent-06-alpha: #427b584d;
+  --lx-accent-07-alpha: #427b5861;
+  --lx-accent-08-alpha: #427b587a;
+  --lx-accent-09-alpha: #98971acc;
+  --lx-accent-10-alpha: #79740ede;
+  --lx-accent-11-alpha: #427b58e8;
+  --lx-accent-12-alpha: #294e3ff2;
+
+  --background: 48deg 87% 88%;
+  --foreground: 20deg 6% 22%;
+  --card: 42deg 58% 81%;
+  --card-foreground: 20deg 6% 22%;
+  --popover: 42deg 58% 81%;
+  --popover-foreground: 20deg 6% 22%;
+  --primary: 140deg 30% 37%;
+  --primary-foreground: 48deg 87% 88%;
+  --secondary: 39deg 35% 73%;
+  --secondary-foreground: 20deg 6% 22%;
+  --muted: 42deg 58% 81%;
+  --muted-foreground: 20deg 7% 40%;
+  --accent: 39deg 35% 73%;
+  --accent-foreground: 20deg 6% 22%;
+  --destructive: 1deg 66% 44%;
+  --destructive-foreground: 48deg 87% 88%;
+  --border: 40deg 25% 61%;
+  --input: 40deg 25% 61%;
+  --ring: 140deg 30% 37%;
+
+  --ct-h1-color: #b57614;
+  --ct-h2-color: #427b58;
+  --ct-h3-color: #076678;
+  --ct-bold-color: #af3a03;
+  --ct-italic-color: #8f3f71;
+
+  --border-block-border: #d65d0e;
+  --border-block-background: var(--gruvbox-light0-soft);
+  --border-block-shadow: rgb(60 56 54 / 18%);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Solid application surfaces                                                */
+/* -------------------------------------------------------------------------- */
+
+html,
+body,
+#root,
+#app,
+#app-container {
+  color: var(--ls-primary-text-color);
+  background-color: var(--ls-primary-background-color) !important;
+}
+
+main.theme-container-inner {
+  --left-sidebar-bg-color: var(--lx-gray-02);
+}
+
+.cp__header {
+  border-bottom-color: var(--ls-border-color) !important;
+  background: var(--ls-top-bar-background) !important;
+}
+
+.cp__sidebar-main-layout,
+.cp__sidebar-main-content,
+#main-content-container {
+  background-color: var(--ls-main-content-background) !important;
+}
+
+.left-sidebar,
+.left-sidebar-inner,
+.left-sidebar-inner.as-container {
+  border-color: var(--ls-border-color) !important;
+  background-color: var(--ls-left-sidebar-background) !important;
+}
+
+.cp__right-sidebar,
+.cp__right-sidebar-inner,
+#right-sidebar {
+  border-color: var(--ls-border-color) !important;
+  background-color: var(--ls-right-sidebar-background) !important;
+}
+
+.cp__right-sidebar-topbar,
+.cp__right-sidebar-scrollable,
+.cp__right-sidebar-scollable,
+.sidebar-contents-container,
+.sidebar-item-list,
+.sidebar-panel-content {
+  background-color: var(--ls-right-sidebar-content-background) !important;
+}
+
+.cp__right-sidebar .sidebar-item,
+.cp__right-sidebar-inner .sidebar-item,
+#right-sidebar .sidebar-item {
+  border-color: var(--ls-border-color);
+  background-color: var(--lx-gray-03) !important;
+}
+
+.sidebar-item.item-type-block .sidebar-item-header {
+  background: linear-gradient(
+    90deg,
+    var(--ls-secondary-background-color),
+    var(--ls-tertiary-background-color)
+  ) !important;
+}
+
+.sidebar-content-group-inner > .hd,
+.left-sidebar-inner :is(.favorite-item, .recent-item):hover {
+  background-color: var(--lx-gray-04) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Header, buttons, inputs, and direct DB overrides                           */
+/* -------------------------------------------------------------------------- */
+
+.cp__header .rtc-collaborators,
+.cp__header .rtc-collaborators.bg-gray-01 {
+  border-color: var(--ls-border-color) !important;
+  background-color: var(--lx-gray-02) !important;
+}
+
+.cp__header
+  :is(
+    .button:hover,
+    .ui__button[data-button="icon"].as-ghost:hover,
+    .ui__button.as-ghost[data-state="open"],
+    .ui__button.as-ghost.is-active
+  ) {
+  color: var(--ls-primary-text-color) !important;
+  background-color: var(--lx-gray-04) !important;
+}
+
+.cp__header .search-index-progress {
+  background-color: var(--ls-tertiary-background-color) !important;
+}
+
+.cp__header .search-index-progress > * {
+  background-color: var(--ls-active-primary-color) !important;
+}
+
+.cp__right-sidebar-settings-btn,
+.cp__right-sidebar-topbar :is(.ui__button, button),
+.sidebar-item .cp__shortcut-page-x {
+  border-color: var(--ls-border-color);
+  background-color: var(--ls-tertiary-background-color);
+}
+
+#app-container
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select,
+    .form-input,
+    .form-select,
+    .cp__select-input,
+    .cp__filters-input
+  ) {
+  border-color: var(--lx-gray-07) !important;
+  color: var(--ls-primary-text-color) !important;
+  background-color: hsl(var(--background)) !important;
+}
+
+:is(.editor-inner textarea, textarea.block-editor, .ls-page-title textarea) {
+  border-color: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Logseq adds divider lines to H1/H2 blocks; keep hierarchy typographic. */
+.editor-inner .uniline-block:is(.h1, .h2),
+.ls-block :is(h1, h2) {
+  border-bottom-width: 0 !important;
+}
+
+.ui__button.as-ghost:hover {
+  background-color: var(--lx-gray-04) !important;
+}
+
+html[data-theme="dark"][data-color]
+  :is(.ui__select-content, div[data-radix-menu-content]) {
+  --accent: 20deg 7% 29%;
+  --muted: 20deg 5% 22%;
+  --secondary-foreground: 43deg 58% 80%;
+}
+
+html[data-theme="light"][data-color]
+  :is(.ui__select-content, div[data-radix-menu-content]) {
+  --accent: 39deg 35% 73%;
+  --muted: 42deg 58% 81%;
+  --secondary-foreground: 20deg 6% 22%;
+}
+
+html[data-theme="dark"][data-color] .ui__button.as-outline {
+  --accent: 20deg 7% 29%;
+}
+
+html[data-theme="light"][data-color] .ui__button.as-outline {
+  --accent: 39deg 35% 73%;
+}
+
+html[data-theme="dark"][data-color] :is(.form-input, .form-select),
+html[data-theme="light"][data-color] :is(.form-input, .form-select) {
+  border-color: var(--lx-gray-07) !important;
+  color: var(--ls-primary-text-color) !important;
+  background-color: hsl(var(--background)) !important;
+}
+
+html[data-theme="dark"][data-color]
+  :is(
+    .menu-links-outer,
+    .menu-links-wrapper,
+    .dropdown-wrapper,
+    .absolute-modal[data-modal-name],
+    .ui__modal-panel,
+    .ui__popover-content,
+    .ui__select-content,
+    div[data-radix-menu-content],
+    .ui__dropdown-menu-content,
+    .ls-context-menu-content,
+    .ls-ui-float-content,
+    .cp__cmdk,
+    .ls-dialog-cmdk,
+    .ls-dialog-select,
+    .ls-property-dialog,
+    .ls-preview-popup,
+    .tippy-tooltip
+  ),
+html[data-theme="light"][data-color]
+  :is(
+    .menu-links-outer,
+    .menu-links-wrapper,
+    .dropdown-wrapper,
+    .absolute-modal[data-modal-name],
+    .ui__modal-panel,
+    .ui__popover-content,
+    .ui__select-content,
+    div[data-radix-menu-content],
+    .ui__dropdown-menu-content,
+    .ls-context-menu-content,
+    .ls-ui-float-content,
+    .cp__cmdk,
+    .ls-dialog-cmdk,
+    .ls-dialog-select,
+    .ls-property-dialog,
+    .ls-preview-popup,
+    .tippy-tooltip
+  ) {
+  border-color: var(--lx-gray-07) !important;
+  color: var(--ls-primary-text-color) !important;
+  background-color: hsl(var(--popover)) !important;
+}
+
+#app-container input[type="checkbox"] {
+  border-color: var(--lx-gray-08);
+  accent-color: var(--ls-active-primary-color);
+}
+
+#app-container input[type="checkbox"]:checked {
+  border-color: var(--ls-active-primary-color);
+  background-color: var(--ls-active-primary-color);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Menus, dialogs, previews, and notifications                                */
+/* -------------------------------------------------------------------------- */
+
+.menu-links-outer,
+.menu-links-wrapper,
+.dropdown-wrapper,
+.absolute-modal[data-modal-name],
+.ui__modal-panel,
+.ui__popover-content,
+.ui__select-content,
+.ui__dropdown-menu-content,
+.ls-context-menu-content,
+.ls-ui-float-content,
+.cp__cmdk,
+.ls-dialog-cmdk,
+.ls-dialog-select,
+.ls-property-dialog,
+.ls-preview-popup,
+.tippy-tooltip {
+  border-color: var(--lx-gray-07) !important;
+  color: var(--ls-primary-text-color) !important;
+  background-color: hsl(var(--popover)) !important;
+  box-shadow: 0 12px 30px var(--border-block-shadow) !important;
+}
+
+:is(
+    .menu-link,
+    .ui__dropdown-menu-content [role="menuitem"],
+    .ls-context-menu-content [role="menuitem"],
+    .cp__select-results > *
+  ):is(:hover, [data-highlighted]) {
+  color: var(--ls-primary-text-color) !important;
+  background-color: var(--lx-gray-04) !important;
+}
+
+.ui__notifications .notification-area {
+  border-color: var(--lx-gray-07) !important;
+  color: var(--ls-notification-text-color) !important;
+  background-color: var(--ls-notification-background) !important;
+  box-shadow: 0 12px 30px var(--border-block-shadow);
+}
+
+.link_preview__root:hover {
+  border-color: var(--ls-active-primary-color) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Active desktop plugins                                                     */
+/* -------------------------------------------------------------------------- */
+
+#kef-ts-tabs .kef-ts-header {
+  border: 1px solid var(--ls-border-color);
+  color: var(--ls-secondary-text-color);
+  background-color: var(--ls-tertiary-background-color) !important;
+}
+
+#kef-ts-tabs .kef-ts-header:hover {
+  color: var(--ls-primary-text-color);
+  background-color: var(--ls-quaternary-background-color) !important;
+}
+
+#kef-ts-tabs .kef-ts-active {
+  color: var(--ls-primary-text-color);
+  background-color: var(--ls-selection-background-color) !important;
+}
+
+main.dark,
+main.light,
+main.dark .logseq-tab-wrapper,
+main.light .logseq-tab-wrapper {
+  color: var(--ls-primary-text-color) !important;
+  background-color: var(--ls-secondary-background-color) !important;
+}
+
+.dark .logseq-tab,
+.light .logseq-tab {
+  border-color: var(--ls-border-color) !important;
+  color: var(--ls-secondary-text-color) !important;
+}
+
+.dark .logseq-tab[data-active="false"] {
+  color: var(--gruvbox-light4) !important;
+  background-color: var(--gruvbox-dark0-soft) !important;
+}
+
+.dark .logseq-tab[data-active="true"] {
+  border-color: #d79921 !important;
+  color: var(--gruvbox-light0) !important;
+  background-color: var(--gruvbox-dark1) !important;
+}
+
+.light .logseq-tab[data-active="false"] {
+  color: var(--gruvbox-dark4) !important;
+  background-color: var(--gruvbox-light1) !important;
+}
+
+.light .logseq-tab[data-active="true"] {
+  border-color: #b57614 !important;
+  color: var(--gruvbox-dark0-hard) !important;
+  background-color: var(--gruvbox-light2) !important;
+}
+
+.dark .logseq-tab .text-xs {
+  border-color: var(--gruvbox-dark3) !important;
+  color: var(--gruvbox-light2) !important;
+  background-color: var(--gruvbox-dark0-hard) !important;
+}
+
+.light .logseq-tab .text-xs {
+  border-color: var(--gruvbox-light3) !important;
+  color: var(--gruvbox-dark2) !important;
+  background-color: var(--gruvbox-light0) !important;
+}
+
+.dark .logseq-tab :is(.text-blue-600, strong),
+.light .logseq-tab :is(.text-blue-600, strong) {
+  color: var(--ls-active-secondary-color) !important;
+}
+
+.dark .logseq-tab button:hover,
+.light .logseq-tab button:hover {
+  color: var(--ls-primary-text-color) !important;
+  background-color: var(--ls-quaternary-background-color) !important;
+}
+
+* {
+  scrollbar-color: var(--ls-scrollbar-foreground-color)
+    var(--ls-scrollbar-background-color);
+}
+
+.ls-block:has(> .block-main-container a.tag[data-ref="border" i]) {
+  margin-block: 0.2rem;
+  padding: 0.4rem 0.65rem 0.4rem 0.15rem;
+  border: 1px solid var(--border-block-border);
+  border-radius: 0.55rem;
+  background: var(--border-block-background);
+  box-shadow: 0 2px 4px var(--border-block-shadow);
+}

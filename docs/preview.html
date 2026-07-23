@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en" data-color="logseq" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gruvbox DB preview</title>
+    <link rel="stylesheet" href="../main.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: var(--ls-primary-background-color);
+        color: var(--ls-primary-text-color);
+      }
+
+      body {
+        padding: 28px;
+      }
+
+      .window {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr) 320px;
+        min-height: 820px;
+        overflow: hidden;
+        border: 1px solid var(--ls-border-color);
+        border-radius: 18px;
+        background: var(--ls-primary-background-color);
+        box-shadow: 0 24px 70px rgb(0 0 0 / 0.24);
+      }
+
+      .sidebar,
+      .right-sidebar {
+        padding: 22px 18px;
+        background: var(--ls-secondary-background-color);
+      }
+
+      .sidebar {
+        border-right: 1px solid var(--ls-border-color);
+      }
+
+      .right-sidebar {
+        border-left: 1px solid var(--ls-border-color);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 30px;
+        color: var(--ls-title-text-color);
+        font-weight: 750;
+      }
+
+      .brand-mark {
+        width: 29px;
+        height: 29px;
+        border: 2px solid var(--gruvbox-yellow);
+        border-radius: 8px;
+        background: var(--gruvbox-dark1);
+        box-shadow: inset 0 0 0 7px var(--gruvbox-green);
+      }
+
+      .nav-title {
+        margin: 22px 8px 8px;
+        color: var(--ls-secondary-text-color);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        opacity: 0.72;
+      }
+
+      .nav-item {
+        margin: 3px 0;
+        padding: 8px 10px;
+        border-radius: 8px;
+        color: var(--ls-left-sidebar-text-color);
+      }
+
+      .nav-item.active {
+        background: var(--ls-a-chosen-bg);
+        color: var(--ls-title-text-color);
+      }
+
+      .main {
+        padding: 0 42px 48px;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin: 0 -42px 42px;
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--ls-border-color);
+        background: var(--ls-secondary-background-color);
+      }
+
+      .tab {
+        padding: 8px 14px;
+        border: 1px solid var(--ls-border-color);
+        border-radius: 8px;
+        background: var(--ls-tertiary-background-color);
+        color: var(--ls-secondary-text-color);
+        font-size: 13px;
+      }
+
+      .tab.active {
+        border-color: var(--gruvbox-yellow);
+        background: var(--ls-quaternary-background-color);
+        color: var(--ls-title-text-color);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        color: var(--ls-title-text-color);
+        font-size: 38px;
+        line-height: 1.2;
+      }
+
+      .subtitle {
+        margin-bottom: 38px;
+        color: var(--ls-secondary-text-color);
+      }
+
+      .block-row {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        margin: 11px 0;
+        line-height: 1.5;
+      }
+
+      .bullet {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 auto;
+        margin-top: 8px;
+        border-radius: 50%;
+        background: var(--ls-block-bullet-color);
+      }
+
+      .page-ref {
+        color: var(--ls-link-ref-text-color);
+        font-weight: 620;
+      }
+
+      .tag {
+        color: var(--ls-tag-text-color);
+        font-weight: 650;
+      }
+
+      .ls-block:has(
+          > .block-main-container a.tag[data-ref="border" i]
+        ) {
+        margin-top: 24px;
+      }
+
+      .ls-block:has(
+          > .block-main-container a.tag[data-ref="border" i]
+        )
+        .block-row {
+        margin: 3px 0;
+      }
+
+      .child {
+        margin: 8px 0 0 18px;
+        padding-left: 17px;
+        border-left: 1px solid var(--ls-guideline-color);
+      }
+
+      .properties {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 8px 14px;
+        margin-top: 32px;
+        padding: 18px;
+        border-radius: 10px;
+        background: var(--ls-block-properties-background-color);
+      }
+
+      .property-key {
+        color: var(--ls-secondary-text-color);
+        font-weight: 650;
+      }
+
+      .right-title {
+        margin-bottom: 18px;
+        color: var(--ls-title-text-color);
+        font-weight: 720;
+      }
+
+      .card {
+        margin-bottom: 14px;
+        padding: 15px;
+        border: 1px solid var(--ls-border-color);
+        border-radius: 10px;
+        background: var(--ls-primary-background-color);
+      }
+
+      .card-title {
+        margin-bottom: 8px;
+        color: var(--ls-title-text-color);
+        font-weight: 680;
+      }
+
+      .small {
+        color: var(--ls-secondary-text-color);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .swatch {
+        height: 34px;
+        border-radius: 7px;
+      }
+    </style>
+    <script>
+      const mode = new URLSearchParams(location.search).get("theme")
+      if (mode === "light" || mode === "dark") {
+        document.documentElement.dataset.theme = mode
+      }
+    </script>
+  </head>
+  <body>
+    <div class="window">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <span>Gruvbox DB</span>
+        </div>
+        <div class="nav-title">Navigation</div>
+        <div class="nav-item">◫ Journals</div>
+        <div class="nav-item active">▱ Pages</div>
+        <div class="nav-item">⌘ Graph view</div>
+        <div class="nav-title">Favorites</div>
+        <div class="nav-item">Theme canaries</div>
+        <div class="nav-item">Project notes</div>
+        <div class="nav-item">Reading list</div>
+        <div class="nav-title">Recent</div>
+        <div class="nav-item">Daily Journal</div>
+        <div class="nav-item">Gruvbox DB</div>
+      </aside>
+
+      <main class="main">
+        <div class="tabs">
+          <div class="tab">Daily Journal</div>
+          <div class="tab active">Gruvbox DB</div>
+          <div class="tab">Theme canaries</div>
+        </div>
+
+        <h1>Gruvbox DB</h1>
+        <div class="subtitle">
+          Coordinated light and dark palettes for Logseq's database UI.
+        </div>
+
+        <div class="block-row">
+          <span class="bullet"></span>
+          <span>
+            Opaque application surfaces with complete
+            <span class="page-ref">DB token coverage</span>.
+          </span>
+        </div>
+        <div class="block-row">
+          <span class="bullet"></span>
+          <span>
+            Warm neutral contrast, clear focus states, and
+            <span class="tag">#Gruvbox</span> accents.
+          </span>
+        </div>
+
+        <div class="ls-block">
+          <div class="block-main-container">
+            <div class="block-row">
+              <span class="bullet"></span>
+              <strong>Border block canary</strong>
+              <a class="tag" data-ref="border">#Border</a>
+            </div>
+          </div>
+          <div class="child">
+            <div class="block-row">
+              <span class="bullet"></span>
+              <span>Children remain grouped inside the raised surface.</span>
+            </div>
+            <div class="block-row">
+              <span class="bullet"></span>
+              <span>Experimental and documented as graph-sensitive.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="properties">
+          <div class="property-key">status</div>
+          <div>ready</div>
+          <div class="property-key">modes</div>
+          <div>light, dark, system</div>
+          <div class="property-key">graph</div>
+          <div>Logseq DB</div>
+        </div>
+      </main>
+
+      <aside class="right-sidebar">
+        <div class="right-title">Theme coverage</div>
+        <div class="card">
+          <div class="card-title">Application shell</div>
+          <div class="small">
+            Sidebars, tabs, menus, popovers, inputs, and dialogs share one
+            coherent palette.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Palette</div>
+          <div class="swatches">
+            <div class="swatch" style="background: #cc241d"></div>
+            <div class="swatch" style="background: #98971a"></div>
+            <div class="swatch" style="background: #d79921"></div>
+            <div class="swatch" style="background: #458588"></div>
+            <div class="swatch" style="background: #b16286"></div>
+            <div class="swatch" style="background: #689d6a"></div>
+            <div class="swatch" style="background: #d65d0e"></div>
+            <div class="swatch" style="background: #928374"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Adaptive selection</div>
+          <div class="small">
+            Select Gruvbox DB once in each mode, then let Logseq follow your
+            system appearance.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>

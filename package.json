@@ -1,0 +1,49 @@
+{
+  "name": "logseq-gruvbox-db",
+  "version": "0.1.0",
+  "description": "A coordinated Gruvbox light and dark theme for Logseq DB, with #Border block styling and a Tabs bridge.",
+  "author": "Shawn Salat",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThinkSalat/logseq-gruvbox-db.git"
+  },
+  "homepage": "https://github.com/ThinkSalat/logseq-gruvbox-db#readme",
+  "bugs": {
+    "url": "https://github.com/ThinkSalat/logseq-gruvbox-db/issues"
+  },
+  "keywords": [
+    "logseq",
+    "logseq-db",
+    "theme",
+    "gruvbox"
+  ],
+  "scripts": {
+    "check": "node scripts/validate.mjs"
+  },
+  "logseq": {
+    "id": "logseq-gruvbox-db",
+    "title": "Gruvbox DB",
+    "icon": "./icon.svg",
+    "unsupportedGraphType": "file",
+    "themes": [
+      {
+        "name": "Gruvbox DB",
+        "url": "./main.css",
+        "description": "Gruvbox DB using the light palette.",
+        "mode": "light"
+      },
+      {
+        "name": "Gruvbox DB",
+        "url": "./main.css",
+        "description": "Gruvbox DB using the dark palette.",
+        "mode": "dark"
+      }
+    ]
+  },
+  "effect": false,
+  "supportsDB": true,
+  "supportsDBOnly": true,
+  "theme": true,
+  "title": "Gruvbox DB"
+}
